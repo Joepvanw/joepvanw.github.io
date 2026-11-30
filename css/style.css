@@ -1009,7 +1009,8 @@ ul { list-style: none; }
 }
 
 .form__group input:focus,
-.form__group textarea:focus {
+.form__group textarea:focus,
+.form__group select:focus {
   border-color: var(--color-primary);
   box-shadow: 0 0 0 3px rgba(26,86,219,.12);
 }

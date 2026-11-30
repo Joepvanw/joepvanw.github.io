@@ -91,7 +91,6 @@ document.querySelectorAll('.faq__question').forEach(btn => {
    ============================================= */
 const form = document.getElementById('contactForm');
 const submitBtn = document.getElementById('submitBtn');
-const formSuccess = document.getElementById('formSuccess');
 
 const WEB3FORMS_KEY = '1c236178-42d7-41d5-b031-a6fc5db562ff';
 
@@ -168,6 +167,7 @@ form.addEventListener('submit', async (e) => {
   const situatie = document.getElementById('situatie').value.trim();
   const telefoon = document.getElementById('telefoon').value.trim();
   const gebeld = document.getElementById('gebeld').checked ? 'Ja' : 'Nee';
+  const gevonden = document.getElementById('gevonden').value;
 
   const data = {
     access_key: WEB3FORMS_KEY,
@@ -180,6 +180,7 @@ form.addEventListener('submit', async (e) => {
     'Adres pand': adres,
     'Situatie': situatie || '—',
     'Wil gebeld worden': gebeld,
+    'Hoe gevonden': gevonden || '—',
   };
 
   try {
@@ -192,9 +193,7 @@ form.addEventListener('submit', async (e) => {
     const json = await res.json();
 
     if (json.success) {
-      Array.from(form.children).forEach(el => { if (el !== formSuccess) el.style.display = 'none'; });
-      formSuccess.classList.add('visible');
-      formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      window.location.href = 'bedankt.html';
     } else {
       console.error('Web3Forms error:', json);
       submitBtn.disabled = false;
