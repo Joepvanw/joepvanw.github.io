@@ -257,3 +257,43 @@ document.head.insertAdjacentHTML('beforeend', `
   }
 </style>
 `);
+
+/* =============================================
+   REVIEWS – kaarten bewegen van rechts naar links
+   ============================================= */
+(function () {
+  const marquee = document.getElementById('reviewsMarquee');
+  if (!marquee) return;
+  const track = marquee.querySelector('.marquee__track');
+  const originals = Array.from(track.children);
+  const PIXELS_PER_SECOND = 40;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let clones = [];
+
+  function start() {
+    if (clones.length) return;
+    // Tweede set kaarten erachter, zodat de lus naadloos doorloopt
+    clones = originals.map((card) => {
+      const clone = card.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
+      return clone;
+    });
+    const setWidth = track.scrollWidth / 2;
+    track.style.setProperty('--marquee-duration', `${setWidth / PIXELS_PER_SECOND}s`);
+    marquee.classList.add('is-running');
+  }
+
+  function stop() {
+    marquee.classList.remove('is-running');
+    clones.forEach((c) => c.remove());
+    clones = [];
+  }
+
+  function update() {
+    if (reduceMotion.matches) stop(); else start();
+  }
+
+  reduceMotion.addEventListener('change', update);
+  update();
+})();

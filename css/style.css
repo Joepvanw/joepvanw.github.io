@@ -861,6 +861,105 @@ ul { list-style: none; }
 }
 
 /* =============================================
+   REVIEWS – bewegende kaartenstrook
+   ============================================= */
+.reviews {
+  overflow: hidden;
+}
+
+.reviews .section__header {
+  margin-bottom: 32px;
+}
+
+.marquee {
+  width: 80%;
+  margin-inline: auto;
+  overflow: hidden;
+  padding-block: 16px 40px; /* ruimte voor de schaduw van de kaarten */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.marquee__track {
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+}
+
+.marquee.is-running .marquee__track {
+  animation: marquee-scroll var(--marquee-duration, 60s) linear infinite;
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.rcard {
+  width: 352px;
+  flex-shrink: 0;
+  margin-right: 24px; /* geen gap: zo sluit de lus naadloos aan */
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.10);
+}
+
+.rcard__stars {
+  color: var(--color-accent);
+  font-size: 19px;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.rcard__text {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-text);
+  flex: 1;
+}
+
+.rcard__author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rcard__avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px var(--color-border);
+  flex-shrink: 0;
+}
+
+.rcard__author strong {
+  display: block;
+  font-size: 15px;
+}
+
+.rcard__author span {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 600px) {
+  .marquee { width: 100%; }
+  .rcard { width: 290px; padding: 24px; }
+}
+
+/* Zonder animatie: handmatig horizontaal scrollen */
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; }
+  .marquee.is-running .marquee__track { animation: none; }
+}
+
+/* =============================================
    FAQ
    ============================================= */
 .faq__list {
