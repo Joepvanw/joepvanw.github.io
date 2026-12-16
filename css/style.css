@@ -1048,14 +1048,6 @@ ul { list-style: none; }
   margin-inline: auto;
 }
 
-.about__ring {
-  position: absolute;
-  inset: -18px;
-  border-radius: 50%;
-  border: 3px dashed var(--color-primary);
-  opacity: .35;
-}
-
 .about__photo {
   position: absolute;
   inset: 0;
