@@ -404,6 +404,45 @@ ul { list-style: none; }
   color: var(--color-text-muted);
 }
 
+/* Hero photo: large, see-through portrait in the left page margin,
+   fading out toward the hero text and the bottom of the hero */
+.hero__photo {
+  position: absolute;
+  z-index: 1;
+  top: -40px;
+  left: calc((100vw - 1160px) / 2 + 24px - 380px);
+  width: 420px;
+  height: 860px;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
+}
+
+.hero__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 38% 50%;
+  opacity: .45;
+  -webkit-mask-image: linear-gradient(to right, #000 35%, transparent 92%);
+          mask-image: linear-gradient(to right, #000 35%, transparent 92%);
+}
+
+/* Light brand-blue haze over the photo */
+.hero__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--color-primary), transparent 85%);
+  mix-blend-mode: multiply;
+  opacity: .12;
+}
+
+/* Below this width the margin beside the text is gone */
+@media (max-width: 1300px) {
+  .hero__photo { display: none; }
+}
+
 .hero__tear {
   position: absolute;
   inset: 0;
