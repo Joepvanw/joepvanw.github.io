@@ -1,0 +1,212 @@
+/* =============================================
+   PROTOTYPE — "Over mij"-sectie, 5 variaties op "grote cirkel" (?variant=A..E)
+   Foto: media/foto_over_mij.jpeg, rond uitgesneden.
+   Weggooicode: na keuze de winnaar herschrijven in style.css
+   en dit bestand verwijderen.
+   ============================================= */
+
+/* ---------- Alleen de actieve variant tonen ---------- */
+.om .om-v { display: none; }
+.om[data-om-variant="A"] .om-t1,
+.om[data-om-variant="B"] .om-t2,
+.om[data-om-variant="C"] .om-t3 { display: grid; }
+
+/* ---------- Foto-uitsnedes (gezicht zit op ±46% / 39% van de foto) ---------- */
+.om-photo {
+  overflow: hidden;
+  border-radius: 50%;
+  background: #d9e3f2;
+}
+.om-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 46% 39%;
+  transform-origin: 46% 39%;
+}
+/* Hoofd + schouders */
+.om-photo--face img { transform: translateY(-4%) scale(3); }
+/* Hoofd + bovenlichaam */
+.om-photo--bust img { transform: translateY(-11%) scale(1.8); }
+/* Hele persoon, paal links weggesneden */
+.om-photo--full img { object-position: 50% 50%; transform-origin: 62% 70%; transform: scale(1.25); }
+
+.om-lead {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 12px 0 16px;
+}
+.om-v p { color: var(--color-text-muted); }
+.om-v .section__title { margin-top: 12px; }
+
+.om-checks { margin: 24px 0 32px; display: grid; gap: 10px; }
+.om-checks li { position: relative; padding-left: 30px; font-weight: 500; }
+.om-checks li::before {
+  content: '✓';
+  position: absolute; left: 0; top: 1px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--color-primary); color: #fff;
+  font-size: 12px; font-weight: 800;
+  display: grid; place-items: center;
+}
+
+/* ---------- Gedeeld: grote cirkel naast tekst ---------- */
+.om-a { grid-template-columns: 1fr 1.2fr; gap: 72px; align-items: center; }
+.om-a--2 { grid-template-columns: 1.2fr 1fr; }
+.om-a__visual { position: relative; width: min(420px, 100%); aspect-ratio: 1; margin-inline: auto; }
+.om-a__circle { position: absolute; inset: 0; box-shadow: var(--shadow-lg); }
+
+/* A — gestippelde ring */
+.om-a__ring {
+  position: absolute; inset: -18px;
+  border-radius: 50%;
+  border: 3px dashed var(--color-primary);
+  opacity: .35;
+}
+
+/* B — dubbele ring: dikke lichtblauwe rand + dunne buitenring */
+.om-a--2 .om-a__circle { border: 10px solid var(--color-primary-light); }
+.om-a__ring--outer {
+  inset: -16px;
+  border: 2px solid var(--color-primary);
+  opacity: .5;
+}
+
+/* C — verschoven blauwe schijf + naamlabel */
+.om-a__disc {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  background: var(--color-primary);
+  transform: translate(22px, 22px);
+}
+.om-a--3 .om-a__circle { border: 6px solid #fff; }
+.om-a__name {
+  position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%);
+  background: #fff;
+  padding: 10px 20px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-md);
+  white-space: nowrap;
+  font-size: .95rem;
+  color: var(--color-text-muted);
+}
+.om-a__name strong { color: var(--color-text); }
+
+/* D — draaiende tekstring */
+.om-a--4 .om-a__circle { inset: 13%; }
+.om-a__textring {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  animation: om-spin 30s linear infinite;
+  overflow: visible;
+}
+.om-a__textring text {
+  font: 700 10.5px var(--font-sans);
+  letter-spacing: .12em;
+  fill: var(--color-primary);
+}
+@keyframes om-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .om-a__textring { animation: none; } }
+
+/* E — blauwe verloopring + cijfers */
+.om-a__gradient {
+  position: absolute; inset: -12px;
+  border-radius: 50%;
+  background: conic-gradient(from 200deg, var(--color-primary), #60a5fa, var(--color-primary-light), var(--color-primary));
+}
+.om-a--5 .om-a__circle { border: 6px solid #fff; }
+.om-a__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 28px 0 32px;
+}
+.om-a__stats div {
+  background: var(--color-primary-light);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  text-align: center;
+}
+.om-a__stats strong { display: block; font-size: 1.6rem; font-weight: 800; color: var(--color-primary); }
+.om-a__stats span { font-size: .85rem; color: var(--color-text-muted); }
+
+/* ---------- Tekstvariaties ---------- */
+.om-a__text p { margin-bottom: 16px; line-height: 1.75; }
+.om-a__text .btn { margin-top: 12px; }
+
+/* A — klassiek */
+.om-t1 .section__title { margin-bottom: 20px; }
+
+/* B — grote titel die doorloopt in de intro */
+.om-t2__title {
+  font-size: clamp(2.6rem, 5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 16px 0 6px;
+}
+.om-a__text .om-t2__intro {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 24px;
+}
+
+/* C — verhaal met accenten */
+.om-a__text .om-t3__opening {
+  font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-text);
+  margin: 16px 0 24px;
+}
+.om-t3 strong { color: var(--color-primary); }
+.om-a__text .om-t3__closing {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-text);
+  padding-left: 16px;
+  border-left: 4px solid var(--color-primary);
+  margin-top: 8px;
+}
+
+/* ---------- Mobiel ---------- */
+@media (max-width: 900px) {
+  .om .om-a { grid-template-columns: 1fr !important; gap: 48px; }
+  .om-a__visual { width: min(300px, 80%); }
+  .om-a--2 .om-a__visual { order: -1; }
+}
+@media (max-width: 480px) {
+  .om-a__stats { grid-template-columns: 1fr; }
+}
+
+/* ---------- Prototype-switcher (geen onderdeel van het ontwerp) ---------- */
+.proto-switcher {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  background: #111;
+  color: #fff;
+  border-radius: 999px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.35);
+  font: 600 14px/1 var(--font-sans);
+}
+.proto-switcher button {
+  background: #333;
+  color: #fff;
+  border: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+}
+.proto-switcher button:hover { background: #555; }
+.proto-switcher span { padding: 0 12px; white-space: nowrap; }
