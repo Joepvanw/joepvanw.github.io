@@ -45,7 +45,7 @@ document.addEventListener('click', (e) => {
    ACTIVE NAV LINK (scroll spy)
    ============================================= */
 const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav__link:not(.nav__link--cta)');
+const navLinks = document.querySelectorAll('.nav__link');
 
 const observer = new IntersectionObserver(
   (entries) => {
