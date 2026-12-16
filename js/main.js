@@ -198,7 +198,7 @@ form.addEventListener('submit', async (e) => {
       console.error('Web3Forms error:', json);
       submitBtn.disabled = false;
       submitBtn.textContent = 'Gratis intake aanvragen';
-      alert(`Er ging iets mis (${json.message || 'onbekende fout'}). Probeer het opnieuw of stuur een e-mail naar info@joepdeschademan.nl`);
+      alert(`Er ging iets mis (${json.message || 'onbekende fout'}). Probeer het opnieuw of stuur een e-mail naar joepdeschademan@gmail.com`);
     }
   } catch (err) {
     console.error('Web3Forms request failed:', err);
